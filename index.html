@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kontraktor Jowo - Jasa Konstruksi Profesional di Pasuruan. Konstruksi gedung, jalan, irigasi, dan drainase dengan pengalaman sejak 2016.">
+<meta name="keywords" content="kontraktor Pasuruan, jasa konstruksi Pasuruan, bangun gedung Pasuruan, renovasi gedung Pasuruan, konstruksi sipil Pasuruan">
+<title>Kontraktor Jowo — Jasa Konstruksi Profesional Pasuruan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --black:#0A0A09;
+  --black-2:#111110;
+  --black-3:#1A1A18;
+  --black-4:#242422;
+  --gold:#C9A84C;
+  --gold-light:#E8C96A;
+  --gold-dim:#8A6E2F;
+  --gold-pale:rgba(201,168,76,0.12);
+  --gold-border:rgba(201,168,76,0.25);
+  --white:#F5F2EC;
+  --white-dim:rgba(245,242,236,0.55);
+  --white-faint:rgba(245,242,236,0.12);
+  --white-ghost:rgba(245,242,236,0.06);
+  --divider:rgba(245,242,236,0.08);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden;}
+
+/* GRAIN OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity:0.028;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--black-2);}
+::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:3px;}
+
+/* NAV */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 5%;
+  transition:all 0.5s ease;
+}
+#navbar.scrolled{
+  background:rgba(255,255,255,0.97);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+#navbar.scrolled .logo-main{color:#1A1A18;}
+#navbar.scrolled .nav-menu a{color:#555550;}
+#navbar.scrolled .nav-menu a:hover{color:#1A1A18;}
+#navbar.scrolled .hamburger span{background:#1A1A18;}
+.nav-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:76px;
+}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+.logo-monogram{
+  width:44px;height:44px;
+  border:1px solid var(--gold-border);
+  border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.logo-monogram::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--gold-pale),transparent);
+}
+.logo-monogram span{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:600;
+  color:var(--gold);position:relative;z-index:1;
+  letter-spacing:-0.05em;
+}
+.logo-text{line-height:1.15;}
+.logo-main{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-weight:700;
+  color:var(--white);
+}
+.logo-sub{font-size:0.62rem;color:var(--gold);letter-spacing:0.18em;text-transform:uppercase;font-weight:500;}
+.nav-menu{display:flex;align-items:center;gap:0.25rem;list-style:none;}
+.nav-menu a{
+  display:block;padding:0.5rem 1rem;
+  font-size:0.78rem;font-weight:400;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:rgba(255,255,255,0.8);;text-decoration:none;
+  border-radius:4px;transition:color 0.3s;
+}
+.nav-menu a:hover{color:#1A1A18;}
+.nav-cta{
+  padding:0.6rem 1.5rem;
+  border:1px solid var(--gold-border);
+  color:var(--gold)!important;
+  font-size:0.72rem!important;
+  letter-spacing:0.12em!important;
+  transition:all 0.3s!important;
+  background:transparent;
+}
+.nav-cta:hover{background:var(--gold-pale)!important;border-color:var(--gold)!important;color:var(--gold-light)!important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:22px;height:1px;background:#1A1A18;transition:all 0.3s;}.mobile-menu{
+  display:none;position:fixed;
+  top:76px;left:0;right:0;bottom:0;
+  background:rgba(10,10,9,0.98);backdrop-filter:blur(24px);
+  padding:2.5rem 5%;z-index:999;
+  flex-direction:column;gap:0;
+  border-top:1px solid var(--divider);
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{
+  display:block;padding:1.1rem 0;
+  font-size:0.85rem;font-weight:400;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--white-dim);text-decoration:none;
+  border-bottom:1px solid var(--divider);
+  transition:color 0.2s;
+}
+.mobile-menu a:hover{color:var(--white);}
+.mobile-menu .mob-cta{
+  margin-top:1.5rem;
+  border:1px solid var(--gold-border);
+  color:var(--gold)!important;
+  text-align:center;padding:1rem;
+  border-radius:4px;border-bottom:1px solid var(--gold-border);
+}
+
+.hero-slides{
+  position:absolute;inset:0;z-index:0;
+}
+.hero-slide{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center;
+  opacity:0;transition:opacity 1.5s ease;
+}
+.hero-slide.active{opacity:1;}
+.hero-slide:nth-child(1){background-image:url('BG1.jpg');}
+.hero-slide:nth-child(2){background-image:url('BG2.jpg');}
+.hero-slide:nth-child(3){background-image:url('BG3.jpg');}
+.hero-slide:nth-child(4){background-image:url('BG4.jpg');}
+.hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:rgba(10,10,9,0.72);
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:var(--black);
+  display:flex;align-items:center;
+  padding:0 5%;padding-top:76px;
+  position:relative;overflow:hidden;
+}
+/* Silk-like background radial */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%,rgba(201,168,76,0.06) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 80% at 20% 20%,rgba(201,168,76,0.04) 0%,transparent 60%);
+  pointer-events:none;
+}
+/* Diagonal lines */
+.hero::after{
+  content:'';position:absolute;inset:0;
+  background-image:repeating-linear-gradient(
+    -45deg,
+    transparent,transparent 80px,
+    rgba(201,168,76,0.015) 80px,rgba(201,168,76,0.015) 81px
+  );
+  pointer-events:none;
+}
+.hero-inner{
+  max-width:1200px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;
+  padding:6rem 0;position:relative;z-index:1;
+}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:2rem;
+}
+.eyebrow-line{width:40px;height:1px;background:var(--gold);}
+.eyebrow-text{
+  font-size:0.68rem;font-weight:500;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.2rem,5.5vw,5rem);
+  font-weight:600;line-height:1.0;
+  letter-spacing:-0.01em;
+  color:var(--white);
+  margin-bottom:2rem;
+}
+.hero-title em{
+  font-style:italic;font-weight:400;
+  color:var(--gold);
+}
+.hero-desc{
+  font-size:0.95rem;font-weight:300;
+  line-height:1.85;color:var(--white-dim);
+  max-width:440px;margin-bottom:3rem;
+}
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-bottom:4rem;}
+.btn-gold-fill{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:0.95rem 2.2rem;
+  background:var(--gold);color:var(--black);
+  font-size:0.75rem;font-weight:500;
+  letter-spacing:0.12em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;
+  transition:all 0.3s;
+}
+.btn-gold-fill:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,168,76,0.3);}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:0.95rem 2.2rem;
+  background:transparent;
+  border:1px solid rgba(245,242,236,0.2);
+  color:var(--white-dim);
+  font-size:0.75rem;font-weight:400;
+  letter-spacing:0.12em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;
+  transition:all 0.3s;
+}
+.btn-ghost:hover{border-color:var(--white-dim);color:var(--white);}
+.hero-stats{
+  display:flex;gap:3rem;
+  padding-top:3rem;
+  border-top:1px solid var(--divider);
+}
+.hstat{}
+.hstat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem;font-weight:600;
+  color:var(--white);letter-spacing:-0.03em;
+  line-height:1;
+}
+.hstat-unit{font-size:1.2rem;color:var(--gold);}
+.hstat-label{font-size:0.72rem;color:var(--white-dim);letter-spacing:0.06em;margin-top:6px;font-weight:300;}
+.hero-right{position:relative;display:flex;justify-content:center;align-items:center;}
+.hero-card-wrap{
+  position:relative;
+  width:100%;max-width:380px;
+}
+.hero-main-card{
+  background:var(--black-3);
+  border:1px solid var(--divider);
+  border-radius:4px;
+  padding:2.5rem;
+  position:relative;overflow:hidden;
+}
+.hero-main-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.card-label{
+  font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.5rem;
+}
+.proj-list{display:flex;flex-direction:column;gap:1px;}
+.proj-row{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 0;
+  border-bottom:1px solid var(--divider);
+}
+.proj-row:last-child{border-bottom:none;}
+.proj-dot{width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;}
+.proj-data{flex:1;}
+.proj-n{font-size:0.82rem;font-weight:400;color:var(--white);margin-bottom:2px;}
+.proj-m{font-size:0.68rem;color:var(--white-dim);font-weight:300;letter-spacing:0.03em;}
+.proj-v{font-size:0.78rem;font-weight:500;color:var(--gold);white-space:nowrap;}
+/* Floating badge */
+.hero-badge-float{
+  position:absolute;top:-20px;right:-20px;
+  background:var(--black-4);
+  border:1px solid var(--gold-border);
+  border-radius:4px;padding:1.25rem 1.5rem;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+.hbf-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:600;
+  color:var(--gold);line-height:1;
+}
+.hbf-label{font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--white-dim);margin-top:4px;}
+.hero-badge-float2{
+  position:absolute;bottom:-16px;left:-16px;
+  background:var(--black-3);
+  border:1px solid var(--gold-border);
+  border-radius:4px;padding:10px 14px;
+  display:flex;align-items:center;gap:8px;
+}
+.hbf2-dot{width:7px;height:7px;background:var(--gold);border-radius:50%;animation:glow 2s infinite;}
+@keyframes glow{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(201,168,76,0);}50%{opacity:0.7;box-shadow:0 0 8px 2px rgba(201,168,76,0.4);}}
+.hbf2-text{font-size:0.7rem;font-weight:400;color:var(--white-dim);letter-spacing:0.05em;}
+
+/* DIVIDER */
+.gold-divider{
+  height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);
+  max-width:1200px;margin:0 auto;
+}
+
+/* TICKER */
+.ticker{
+  background:var(--black-2);
+  border-top:1px solid var(--divider);
+  border-bottom:1px solid var(--divider);
+  padding:1.1rem 0;overflow:hidden;
+}
+.ticker-track{
+  display:flex;gap:5rem;white-space:nowrap;
+  animation:ticker 30s linear infinite;
+}
+@keyframes ticker{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.ticker-item{
+  display:flex;align-items:center;gap:1.25rem;flex-shrink:0;
+  font-size:0.68rem;font-weight:400;
+  color:rgba(245,242,236,0.3);
+  letter-spacing:0.14em;text-transform:uppercase;
+}
+.tsep{color:var(--gold);opacity:0.6;font-size:0.5rem;}
+
+/* SECTION COMMONS */
+.section{padding:7rem 5%;}
+.sec-inner{max-width:1200px;margin:0 auto;}
+.sec-eyebrow{
+  display:flex;align-items:center;gap:12px;margin-bottom:1rem;
+}
+.sec-eyebrow-line{width:32px;height:1px;background:var(--gold);}
+.sec-eyebrow-text{
+  font-size:0.65rem;font-weight:500;
+  letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);
+}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,4vw,3.5rem);
+  font-weight:600;line-height:1.1;
+  letter-spacing:0em;
+  color:var(--white);margin-bottom:1rem;
+}
+.sec-title em{font-style:italic;font-weight:400;color:var(--gold);}
+.sec-desc{
+  font-size:0.92rem;font-weight:300;
+  line-height:1.85;color:var(--white-dim);
+  max-width:520px;
+}
+
+/* LAYANAN */
+.layanan{background:#F5F2EC;}
+.layanan .sec-eyebrow-text{color:var(--gold-dim);}
+.layanan .sec-eyebrow-line{background:var(--gold-dim);}
+.layanan .sec-title{color:#2A2A28;}
+.layanan .sec-desc{color:#6B6B65;}
+.l-icon-wrap{
+  width:80px;height:80px;
+  border-radius:50%;
+  background:rgba(201,168,76,0.1);
+  border:1px solid rgba(201,168,76,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;
+  margin:0 auto 1.5rem;
+  transition:all 0.3s;
+}
+.layanan-card:hover .l-icon-wrap{
+  background:rgba(201,168,76,0.2);
+  border-color:rgba(201,168,76,0.4);
+  transform:scale(1.1);
+}
+.layanan-card{text-align:center;padding:2.5rem 2rem;}
+.l-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:#2A2A28;margin-bottom:0.75rem;}
+.l-desc{font-size:0.85rem;line-height:1.8;color:#6B6B65;margin-bottom:1.5rem;}
+.layanan-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  background:transparent;
+  border:none;
+  margin-top:4rem;
+  overflow:visible;
+}
+
+.l-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.7rem;letter-spacing:0.2em;
+  color:var(--gold-dim);margin-bottom:2.5rem;font-weight:600;
+}
+.l-icon{font-size:1.8rem;margin-bottom:1.5rem;display:block;filter:grayscale(0.3);}
+.l-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.35rem;font-weight:600;
+  color:#2A2A28;margin-bottom:0.75rem;
+  letter-spacing:0.01em;
+}
+.l-desc{font-size:0.83rem;line-height:1.8;color:#6B6B65;font-weight:300;margin-bottom:1.5rem;}
+.l-codes{display:flex;flex-wrap:wrap;gap:6px;}
+.l-code{
+  font-size:0.62rem;letter-spacing:0.1em;
+  padding:3px 9px;border-radius:2px;
+  border:1px solid var(--gold-border);
+  color:var(--gold-dim);font-weight:400;
+  text-transform:uppercase;
+}
+
+/* PORTOFOLIO */
+.portofolio{background:#F5F2EC;}
+.portofolio .sec-eyebrow-text{color:var(--gold-dim);}
+.portofolio .sec-eyebrow-line{background:var(--gold-dim);}
+.portofolio .sec-title{color:#2A2A28;}
+.porto-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:3.5rem;flex-wrap:wrap;gap:1.5rem;
+}
+.porto-filter{display:flex;gap:6px;}
+.f-btn{
+  padding:0.4rem 1rem;
+  font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;
+  border:1px solid rgba(26,26,24,0.2);
+  background:transparent;color:#2A2A28;
+  cursor:pointer;border-radius:2px;
+  transition:all 0.25s;font-family:'DM Sans',sans-serif;
+}
+.f-btn.active,.f-btn:hover{border-color:var(--gold-border);color:var(--gold);
+}
+.f-btn.active,.f-btn:hover{border-color:var(--gold-border);color:var(--gold);}
+.porto-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--divider);
+  border:1px solid var(--divider);
+}
+.porto-card{
+  background:var(--black-3);
+  overflow:hidden;
+  position:relative;
+  transition:all 0.3s;
+  display:flex;
+  flex-direction:column;
+  border-radius:4px;
+}
+.porto-card:hover{background:var(--black-2);}
+.porto-vis{
+  height:180px;
+  position:relative;
+  overflow:hidden;
+}
+.porto-vis-bg{
+  position:absolute;inset:0;
+  transition:transform 0.5s;
+}
+.porto-card:hover .porto-vis-bg{transform:scale(1.04);}
+.porto-card:nth-child(6n+1) .porto-vis-bg{background:linear-gradient(135deg,#0F0F0D 0%,#1E1A0E 100%);}
+.porto-card:nth-child(6n+2) .porto-vis-bg{background:linear-gradient(135deg,#0F0D0A 0%,#1A140A 100%);}
+.porto-card:nth-child(6n+3) .porto-vis-bg{background:linear-gradient(135deg,#0A0F0A 0%,#0E1A0E 100%);}
+.porto-card:nth-child(6n+4) .porto-vis-bg{background:linear-gradient(135deg,#0F0A0A 0%,#1A0E0E 100%);}
+.porto-card:nth-child(6n+5) .porto-vis-bg{background:linear-gradient(135deg,#0A0A0F 0%,#0E0E1A 100%);}
+.porto-card:nth-child(6n+6) .porto-vis-bg{background:linear-gradient(135deg,#0D0F0A 0%,#181A0F 100%);}
+.porto-card{
+  background:var(--black-3);
+  overflow:hidden;
+  position:relative;
+  transition:all 0.3s;
+  display:flex;
+  flex-direction:column;
+  border-radius:4px;
+  height:100%;
+}
+.porto-vis{
+  height:180px;
+  position:relative;
+  overflow:hidden;
+  flex-shrink:0;
+}
+.porto-vis-bg{
+  position:absolute;inset:0;
+  background-size:cover;
+  background-position:center;
+  transition:transform 0.5s;
+}
+.porto-card:hover .porto-vis-bg{transform:scale(1.05);}
+.porto-body{
+  padding:1.25rem 1.5rem;
+  background:var(--black-3);
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+.porto-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  background:transparent;
+  border:none;
+  align-items:stretch;
+}
+.porto-vis-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,9,0.9),transparent 60%);}
+.porto-year-badge{
+  position:absolute;top:1rem;right:1rem;
+  border:1px solid var(--gold-border);
+  color:var(--gold);
+  font-size:0.62rem;letter-spacing:0.1em;font-weight:500;
+  padding:3px 9px;border-radius:2px;
+  background:rgba(10,10,9,0.7);
+  z-index:2;
+}
+.porto-vis-text{display:none;}
+.porto-type{font-size:0.6rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold-dim);margin-bottom:3px;}
+.porto-name{font-size:0.85rem;font-weight:400;color:var(--white);line-height:1.3;}
+.porto-body{
+  padding:1.25rem 1.5rem;
+  background:var(--black-3);
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.porto-org{font-size:0.75rem;color:var(--white-dim);margin-bottom:0.85rem;font-weight:300;line-height:1.5;}
+.porto-foot{display:flex;justify-content:space-between;align-items:center;}
+.porto-val{font-size:0.82rem;font-weight:500;color:var(--gold);}
+.porto-cat-icon{font-size:1rem;opacity:0.6;}
+
+/* LEGALITAS */
+.legalitas{background:#F5F2EC;}
+.legalitas .sec-eyebrow-text{color:var(--gold-dim);}
+.legalitas .sec-eyebrow-line{background:var(--gold-dim);}
+.legalitas .sec-title{color:#2A2A28;}
+.legalitas .legal-right-panel{
+  background:#1A1A18 !important;
+}
+.legalitas .lrp-year{color:#F5F2EC !important;}
+.legalitas .lrp-sub{color:rgba(245,242,236,0.6) !important;}
+.legalitas .lrp-since{color:var(--gold) !important;}
+.legalitas .lrp-text{color:rgba(245,242,236,0.6) !important;}
+.legalitas .sbu-v{color:rgba(245,242,236,0.6) !important;}
+
+.legalitas::before{
+  content:'';position:absolute;
+  top:-50%;right:-20%;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(201,168,76,0.04) 0%,transparent 60%);
+  pointer-events:none;
+}
+.legal-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;margin-top:4rem;
+}
+.legal-items{display:flex;flex-direction:column;gap:1px;background:var(--divider);border:1px solid var(--divider);}
+.legal-item{
+  display:flex;align-items:center;gap:16px;
+  background:var(--black-2);
+  padding:1.1rem 1.5rem;
+  transition:background 0.25s;
+}
+.legal-item:hover{background:var(--black-3);}
+.legal-item-icon{
+  width:34px;height:34px;flex-shrink:0;
+  border:1px solid var(--gold-border);
+  border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;
+}
+.legal-item-body{flex:1;}
+.legal-item-name{font-size:0.82rem;font-weight:400;color:var(--white);}
+.legal-item-num{font-size:0.68rem;color:var(--white-dim);margin-top:2px;font-family:monospace;letter-spacing:0.03em;}
+.legal-right-panel{
+  border:1px solid var(--divider);
+  border-radius:2px;
+  padding:3rem;
+  position:relative;overflow:hidden;
+}
+.legal-right-panel::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.lrp-since{font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem;}
+.lrp-year{
+  font-family:'Cormorant Garamond',serif;
+  font-size:6rem;font-weight:600;
+  color:var(--white);letter-spacing:-0.05em;line-height:1;
+  margin-bottom:0.5rem;
+}
+.lrp-sub{font-size:0.85rem;color:var(--white-dim);font-weight:300;margin-bottom:2rem;}
+.lrp-list{display:flex;flex-direction:column;gap:10px;margin-bottom:2rem;}
+.lrp-item{display:flex;align-items:center;gap:10px;}
+.lrp-dash{width:16px;height:1px;background:var(--gold);flex-shrink:0;}
+.lrp-text{font-size:0.82rem;color:var(--white-dim);font-weight:300;}
+.sbu-box{
+  background:var(--gold-pale);
+  border:1px solid var(--gold-border);
+  border-radius:2px;padding:1rem 1.25rem;
+}
+.sbu-l{font-size:0.6rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--gold);margin-bottom:4px;}
+.sbu-v{font-size:0.78rem;color:var(--white-dim);font-family:monospace;}
+
+/* KEUNGGULAN */
+.keunggulan{background:#F5F2EC;}
+.keunggulan .sec-eyebrow-text{color:var(--gold-dim);}
+.keunggulan .sec-eyebrow-line{background:var(--gold-dim);}
+.keunggulan .sec-title{color:#2A2A28;}
+.keunggulan .sec-desc{color:#6B6B65;}
+
+/* Card fitur kanan — tetap hitam */
+.keunggulan .fitur-list{background:#1A1A18;border-color:rgba(245,242,236,0.08);}
+.keunggulan .fitur-item{background:#1A1A18;}
+.keunggulan .fitur-item:hover{background:#242422;}
+.keunggulan .fi-name{color:#F5F2EC;}
+.keunggulan .fi-desc{color:rgba(245,242,236,0.6);}
+
+/* Card angka kiri — tetap hitam */
+.keunggulan .ku-numbers{background:#1A1A18;border-color:rgba(245,242,236,0.08);}
+.keunggulan .ku-num-card{background:#1A1A18;}
+.keunggulan .ku-num-card:hover{background:#242422;}
+.keunggulan .ku-l{color:rgba(245,242,236,0.6);}
+.ku-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:0;}
+.ku-numbers{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--divider);border:1px solid var(--divider);margin-top:3rem;}
+.ku-num-card{
+  background:var(--black);padding:2rem 1.75rem;
+  transition:background 0.3s;
+}
+.ku-num-card:hover{background:var(--black-2);}
+.ku-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:600;
+  color:var(--gold);letter-spacing:-0.04em;line-height:1;
+  margin-bottom:6px;
+}
+.ku-l{font-size:0.75rem;color:var(--white-dim);font-weight:300;line-height:1.5;}
+.fitur-list{display:flex;flex-direction:column;gap:1px;background:var(--divider);border:1px solid var(--divider);margin-top:2rem;}
+.fitur-item{
+  display:flex;gap:1.25rem;align-items:flex-start;
+  background:var(--black);padding:1.75rem;
+  transition:background 0.3s;
+}
+.fitur-item:hover{background:var(--black-2);}
+.fi-icon{
+  width:40px;height:40px;flex-shrink:0;
+  border:1px solid var(--gold-border);
+  border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;
+}
+.fi-name{font-size:0.88rem;font-weight:500;color:var(--white);margin-bottom:5px;}
+.fi-desc{font-size:0.8rem;line-height:1.7;color:var(--white-dim);font-weight:300;}
+
+.struktur{background:#F5F2EC;}
+.struktur .sec-eyebrow-text{color:var(--gold-dim);}
+.struktur .sec-eyebrow-line{background:var(--gold-dim);}
+.struktur .sec-title{color:#2A2A28;}
+.org-chart{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:3rem;}
+.org-level{display:flex;justify-content:center;gap:2rem;position:relative;}
+.org-level::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:1px;height:40px;background:var(--gold-dim);display:none;}
+.org-connector{width:100%;overflow:visible;}
+.org-node{display:flex;flex-direction:column;align-items:center;}
+
+.org-pill{
+  display:flex;align-items:center;gap:12px;
+  background:#1A1A18;
+  border:1px solid rgba(201,168,76,0.25);
+  border-radius:100px;
+  padding:10px 20px 10px 10px;
+  min-width:200px;
+  margin-top:20px;
+}
+.org-pill.top-pill{min-width:240px;padding:12px 24px 12px 12px;}
+.org-avatar{
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(201,168,76,0.15);
+  border:1px solid rgba(201,168,76,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;font-weight:600;
+  color:var(--gold);flex-shrink:0;
+}
+.org-pill.top-pill .org-avatar{width:50px;height:50px;font-size:1.1rem;}
+.org-info{}
+.org-name{font-size:0.88rem;font-weight:500;color:#F5F2EC;line-height:1.2;}
+.org-role{font-size:0.65rem;color:rgba(201,168,76,0.7);letter-spacing:0.06em;margin-top:2px;}
+
+/* KONTAK */
+.kontak{background:#F5F2EC;}
+.kontak .sec-eyebrow-text{color:var(--gold-dim);}
+.kontak .sec-eyebrow-line{background:var(--gold-dim);}
+.kontak .sec-title{color:#2A2A28;}
+.kontak .sec-desc{color:#6B6B65;}
+
+/* Card kiri & form kanan tetap hitam */
+.kontak .kontak-info{background:#1A1A18;border-color:rgba(245,242,236,0.08);}
+.kontak .k-item{background:#1A1A18;}
+.kontak .k-item:hover{background:#242422;}
+.kontak .k-label{color:rgba(201,168,76,0.7);}
+.kontak .k-val{color:#F5F2EC;}
+.kontak .map-box{background:#111110;border-color:rgba(245,242,236,0.08);}
+.kontak .map-box p{color:rgba(245,242,236,0.5);}
+.kontak .kontak-form{background:#1A1A18;border-color:rgba(245,242,236,0.08);}
+.kontak .form-title{color:#F5F2EC;}
+.kontak .form-group label{color:rgba(201,168,76,0.7);}
+.kontak .form-group input,
+.kontak .form-group textarea,
+.kontak .form-group select{background:#111110;border-color:rgba(245,242,236,0.08);color:#F5F2EC;}
+.kontak-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:3rem;}
+.kontak-info{display:flex;flex-direction:column;gap:1px;background:var(--divider);border:1px solid var(--divider);}
+.k-item{
+  display:flex;gap:1.25rem;align-items:flex-start;
+  background:var(--black);padding:1.75rem;
+  transition:background 0.3s;
+}
+.k-item:hover{background:var(--black-2);}
+.k-icon{
+  width:42px;height:42px;flex-shrink:0;
+  border:1px solid var(--gold-border);border-radius:2px;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.k-label{font-size:0.62rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--gold-dim);margin-bottom:5px;}
+.k-val{font-size:0.9rem;font-weight:400;color:var(--white);}
+.k-val a{color:var(--gold);text-decoration:none;}
+.k-val a:hover{color:var(--gold-light);}
+.wa-btn{
+  display:inline-flex;align-items:center;gap:9px;
+  margin-top:10px;
+  padding:0.65rem 1.4rem;
+  background:#1a5c2a;
+  border:1px solid rgba(37,211,102,0.25);
+  color:#25d366;
+  font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;
+  border-radius:2px;text-decoration:none;
+  transition:all 0.25s;
+}
+.wa-btn:hover{background:#1e6e32;border-color:rgba(37,211,102,0.5);}
+.kontak-form{
+  background:var(--black-2);
+  border:1px solid var(--divider);
+  border-radius:2px;padding:2.5rem;
+  position:relative;overflow:hidden;
+}
+.kontak-form::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.form-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:600;
+  color:var(--white);margin-bottom:2rem;
+}
+.form-group{margin-bottom:1.1rem;}
+.form-group label{
+  display:block;font-size:0.65rem;
+  text-transform:uppercase;letter-spacing:0.15em;
+  color:var(--gold-dim);margin-bottom:7px;font-weight:500;
+}
+.form-group input,.form-group textarea,.form-group select{
+  width:100%;padding:0.8rem 1rem;
+  background:var(--black-3);
+  border:1px solid var(--divider);
+  border-radius:2px;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.88rem;color:var(--white);
+  outline:none;transition:border-color 0.25s;
+}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(245,242,236,0.2);}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--gold-border);}
+.form-group select option{background:var(--black-3);color:var(--white);}
+.form-group textarea{height:110px;resize:vertical;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.map-box{
+  background:var(--black-3);
+  border:1px solid var(--divider);
+  border-radius:2px;margin-top:0;
+  height:180px;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:8px;
+}
+.map-box p{font-size:0.8rem;color:var(--white-dim);}
+.map-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--gold);text-decoration:none;
+}
+.map-link:hover{color:var(--gold-light);}
+
+/* CTA */
+.cta-sect{
+  background:var(--black-2);
+  padding:7rem 5%;text-align:center;
+  position:relative;overflow:hidden;
+}
+.cta-sect::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(201,168,76,0.05) 0%,transparent 70%);
+}
+.cta-sect::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.cta-inner{max-width:640px;margin:0 auto;position:relative;z-index:1;}
+.cta-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4vw,3.5rem);
+  font-weight:600;line-height:1.1;
+  color:var(--white);margin-bottom:1.25rem;
+}
+.cta-title em{font-style:italic;color:var(--gold);}
+.cta-desc{font-size:0.92rem;color:var(--white-dim);margin-bottom:2.5rem;font-weight:300;line-height:1.8;}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+
+/* FOOTER */
+footer{
+  background:var(--black-2);
+  border-top:1px solid var(--divider);
+  padding:2.5rem 5%;
+}
+.foot-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1.5rem;
+}
+.foot-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:600;
+  color:var(--white);letter-spacing:0.04em;
+}
+.foot-brand span{color:var(--gold);}
+.foot-nib{font-size:0.65rem;color:rgba(245,242,236,0.2);letter-spacing:0.08em;margin-top:3px;}
+.foot-links{display:flex;gap:2rem;}
+.foot-links a{
+  font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(245,242,236,0.3);text-decoration:none;transition:color 0.2s;
+}
+.foot-links a:hover{color:var(--gold);}
+.foot-copy{font-size:0.68rem;color:rgba(245,242,236,0.2);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.rd1{transition-delay:0.08s;}
+.rd2{transition-delay:0.16s;}
+.rd3{transition-delay:0.24s;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-inner,.legal-grid,.ku-grid,.kontak-grid{grid-template-columns:1fr;}
+  .hero-right{margin-top:2rem;}
+  .hero-badge-float,.hero-badge-float2{display:none;}
+  .hero-desc{max-width:100%;}
+  .hero-actions{flex-wrap:wrap;}
+  .hero-stats{flex-wrap:wrap;gap:2rem;}
+  .layanan-grid,.porto-grid,.str-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:768px){
+  nav{padding:0 4%;}
+  .nav-menu{display:none;}
+  .hamburger{display:flex;}
+  .section{padding:5rem 4%;}
+  .hero{padding:0 4%;padding-top:76px;}
+  .layanan-grid,.porto-grid,.str-grid{grid-template-columns:1fr;}
+  .ku-numbers{grid-template-columns:1fr 1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .foot-links{display:none;}
+  .porto-header{flex-direction:column;align-items:flex-start;}
+}
+.cursor-main{
+  position:fixed;pointer-events:none;z-index:99999;
+  width:32px;height:32px;
+  transform:translate(-50%,-50%);
+  transition:transform 0.1s ease;
+}
+.cursor-trail{
+  position:fixed;pointer-events:none;z-index:99998;
+  width:12px;height:12px;border-radius:50%;
+  transform:translate(-50%,-50%);
+}
+*{cursor:none !important;}
+.hero-cycle{
+  display:inline-block;
+  color:var(--gold);
+  font-style:italic;
+  position:relative;
+  -webkit-text-stroke:1.5px var(--gold-dim);
+  text-shadow:3px 3px 0px rgba(139,110,47,0.5),1px 1px 0px rgba(201,168,76,0.3);
+  transition:opacity 0.4s ease, transform 0.4s ease;
+  min-width:220px;
+}
+.hero-cycle.fade-out{opacity:0;transform:translateY(-12px);}
+.hero-cycle.fade-in{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+  <div class="cursor-main" id="cursorMain">
+  <img src="cursor-32.png" style="width:100%;height:100%;">
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="logo.png" style="width:44px;height:44px;border-radius:4px;object-fit:contain;">
+      <div class="logo-text">
+        <div class="logo-main">Kontraktor Jowo</div>
+        <div class="logo-sub">Jasa Konstruksi Profesional · Pasuruan, Jawa Timur</div>
+      </div>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#layanan">Layanan</a></li>
+      <li><a href="#portofolio">Portofolio</a></li>
+      <li><a href="#legalitas">Legalitas</a></li>
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#kontak" class="nav-cta">Hubungi Kami</a></li>
+    </ul>
+    <div class="hamburger" id="hbg" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#layanan" onclick="toggleMenu()">Layanan</a>
+  <a href="#portofolio" onclick="toggleMenu()">Portofolio</a>
+  <a href="#legalitas" onclick="toggleMenu()">Legalitas</a>
+  <a href="#tentang" onclick="toggleMenu()">Tentang</a>
+  <a href="#kontak" class="mob-cta" onclick="toggleMenu()">Hubungi Kami</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-slides">
+  <div class="hero-slide active"></div>
+  <div class="hero-slide"></div>
+  <div class="hero-slide"></div>
+</div>
+<div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow reveal">
+        <div class="eyebrow-line"></div>
+        <div class="eyebrow-text">Jasa Konstruksi Profesional · Pasuruan, Jawa Timur</div>
+      </div>
+      <h1 class="hero-title reveal rd1">
+        Bangun <span class="hero-cycle" id="heroCycle">Karya</span><br>
+        Impian Anda!
+      </h1>
+      <p class="hero-desc reveal rd2">
+        Kontraktor Jowo — spesialis konstruksi gedung dan sipil berpengalaman sejak 2016. Telah menyelesaikan puluhan proyek untuk instansi pemerintah dan swasta di wilayah Pasuruan.
+      </p>
+      <div class="hero-actions reveal rd3">
+        <a href="#kontak" class="btn-gold-fill">Minta Penawaran</a>
+        <a href="#portofolio" class="btn-ghost">Lihat Portofolio →</a>
+      </div>
+      <div class="hero-stats reveal">
+        <div class="hstat">
+          <div class="hstat-num">8<span class="hstat-unit">+</span></div>
+          <div class="hstat-label">Tahun Pengalaman</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-num">11<span class="hstat-unit">+</span></div>
+          <div class="hstat-label">Proyek Selesai</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-num">5<span class="hstat-unit">M+</span></div>
+          <div class="hstat-label">Total Nilai Proyek</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right reveal rd2">
+      <div class="hero-card-wrap">
+        <div class="hero-badge-float">
+          <div class="hbf-num">Rp5M<span style="font-size:1rem;color:var(--gold-dim);">+</span></div>
+          <div class="hbf-label">Total Nilai Proyek</div>
+        </div>
+        <div class="hero-main-card">
+          <div class="card-label">— Proyek Terkini</div>
+          <div class="proj-list">
+            <div class="proj-row">
+              <div class="proj-dot"></div>
+              <div class="proj-data">
+                <div class="proj-n">Paving Sekar Asri Sekargadung</div>
+                <div class="proj-m">Dinas Perumahan Kota Pasuruan · 2024</div>
+              </div>
+              <div class="proj-v">Rp 696 Jt</div>
+            </div>
+            <div class="proj-row">
+              <div class="proj-dot"></div>
+              <div class="proj-data">
+                <div class="proj-n">Rehab SDN Sibon II Pasrepan (DAK)</div>
+                <div class="proj-m">Dinas Pendidikan Kab. Pasuruan · 2024</div>
+              </div>
+              <div class="proj-v">Rp 653 Jt</div>
+            </div>
+            <div class="proj-row">
+              <div class="proj-dot"></div>
+              <div class="proj-data">
+                <div class="proj-n">Paving & Drainase RW 4,9,12 Kebonsari</div>
+                <div class="proj-m">Dinas PKP Kota Pasuruan · 2023</div>
+              </div>
+              <div class="proj-v">Rp 578 Jt</div>
+            </div>
+            <div class="proj-row">
+              <div class="proj-dot"></div>
+              <div class="proj-data">
+                <div class="proj-n">Gedung Pendidikan Kota Pasuruan</div>
+                <div class="proj-m">Dinas Pendidikan & Kebudayaan · 2023</div>
+              </div>
+              <div class="proj-v">Rp 334 Jt</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-badge-float2">
+          <div class="hbf2-dot"></div>
+          <div class="hbf2-text">SBU Terverifikasi · Dokumen Legal Lengkap</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Bina Marga Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas PU SDA & Tata Ruang</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Sekretariat DPRD Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Pendidikan & Kebudayaan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Perumahan Rakyat & KP</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Sumber Daya Air, Cipta Karya</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Bina Marga Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas PU SDA & Tata Ruang</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Sekretariat DPRD Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Pendidikan & Kebudayaan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Perumahan Rakyat & KP</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Sumber Daya Air, Cipta Karya</div>
+  </div>
+</div>
+
+<!-- LAYANAN -->
+<section class="section layanan" id="layanan">
+  <div class="sec-eyebrow reveal"><div class="sec-eyebrow-line"></div><div class="sec-eyebrow-text">Apa yang Kami Kerjakan</div></div>
+    <h2 class="sec-title reveal">Layanan <em>Konstruksi</em> Kami</h2>
+    <p class="sec-desc reveal">Solusi konstruksi menyeluruh dari gedung hingga infrastruktur sipil, dikerjakan dengan standar kualitas tinggi dan sesuai regulasi nasional.</p>
+  <div class="layanan-grid">
+  <div class="layanan-card reveal rd1">
+    <div class="l-icon-wrap">🏠</div>
+    <div class="l-name">Konstruksi Gedung Hunian</div>
+    <div class="l-desc">Pembangunan rumah tinggal dan hunian private dengan desain fungsional dan material berkualitas sesuai standar konstruksi nasional.</div>
+  </div>
+  <div class="layanan-card reveal rd2">
+    <div class="l-icon-wrap">🏛️</div>
+    <div class="l-name">Konstruksi Gedung Perkantoran</div>
+    <div class="l-desc">Pembangunan gedung perkantoran pemerintah dan swasta dengan memperhatikan estetika, fungsionalitas, dan keamanan struktur.</div>
+  </div>
+  <div class="layanan-card reveal rd3">
+    <div class="l-icon-wrap">🎓</div>
+    <div class="l-name">Konstruksi Gedung Pendidikan</div>
+    <div class="l-desc">Pembangunan dan rehabilitasi sekolah, laboratorium, perpustakaan. Berpengalaman menangani proyek DAK Pendidikan.</div>
+  </div>
+  <div class="layanan-card reveal rd1">
+    <div class="l-icon-wrap">🛣️</div>
+    <div class="l-name">Konstruksi Jalan Sipil</div>
+    <div class="l-desc">Pembangunan dan peningkatan jalan, paving block, serta infrastruktur jalan umum untuk kawasan perumahan dan jalur kabupaten/kota.</div>
+  </div>
+  <div class="layanan-card reveal rd2">
+    <div class="l-icon-wrap">💧</div>
+    <div class="l-name">Irigasi & Drainase</div>
+    <div class="l-desc">Pembangunan jaringan irigasi, saluran drainase, tembok penahan tanah, dan infrastruktur pengelolaan air.</div>
+  </div>
+  <div class="layanan-card reveal rd3">
+    <div class="l-icon-wrap">🔧</div>
+    <div class="l-name">Renovasi & Pemeliharaan</div>
+    <div class="l-desc">Renovasi bangunan eksisting dan pemeliharaan berkala fasilitas pemerintah dan swasta, termasuk perbaikan sanitasi dan struktur.</div>
+  </div>
+</div>
+</section>
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Bina Marga Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas PU SDA & Tata Ruang</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Sekretariat DPRD Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Pendidikan & Kebudayaan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Perumahan Rakyat & KP</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Sumber Daya Air, Cipta Karya</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Bina Marga Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas PU SDA & Tata Ruang</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Sekretariat DPRD Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Pendidikan & Kebudayaan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Perumahan Rakyat & KP</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Sumber Daya Air, Cipta Karya</div>
+  </div>
+</div>
+<!-- PORTOFOLIO -->
+<section class="section portofolio" id="portofolio">
+  <div class="sec-inner">
+    <div class="porto-header">
+      <div>
+        <div class="sec-eyebrow reveal"><div class="sec-eyebrow-line"></div><div class="sec-eyebrow-text">Rekam Jejak Kami</div></div>
+        <h2 class="sec-title reveal">Portofolio <em>Proyek</em></h2>
+      </div>
+      <div class="porto-filter reveal">
+        <button class="f-btn active" onclick="filterPorto('semua',this)">Semua</button>
+        <button class="f-btn" onclick="filterPorto('gedung',this)">Gedung</button>
+        <button class="f-btn" onclick="filterPorto('jalan',this)">Jalan</button>
+        <button class="f-btn" onclick="filterPorto('irigasi',this)">Irigasi</button>
+      </div>
+    </div>
+    <div class="porto-grid" id="portoGrid">
+      <div class="porto-card reveal rd1" data-cat="irigasi">
+        <div class="porto-vis"><div class="porto-vis-bg" style="background-image:url('porto1.jpg');background-size:cover;background-position:center;"></div><div class="porto-vis-overlay"></div><span class="porto-year-badge">2016</span><div class="porto-vis-text"><div class="porto-type">Irigasi & Sipil</div><div class="porto-name">TPT Desa Sengonagung</div></div></div>
+        <div class="porto-body"><div class="porto-org">Dinas SDA, Cipta Karya & Tata Ruang Kab. Pasuruan</div><div class="porto-foot"><div class="porto-val">Rp 199.494.000</div></div></div>
+      </div>
+      <div class="porto-card reveal rd2" data-cat="irigasi">
+        <div class="porto-vis"><div class="porto-vis-bg" style="background-image:url('porto2.jpg');background-size:cover;background-position:center;"></div><div class="porto-vis-overlay"></div><span class="porto-year-badge">2017</span><div class="porto-vis-text"><div class="porto-type">Irigasi & Drainase</div><div class="porto-name">Rehab Sal. Irigasi Jl. Selang Wonosari</div></div></div>
+        <div class="porto-body"><div class="porto-org">Dinas PU SDA dan Tata Ruang Kab. Pasuruan</div><div class="porto-foot"><div class="porto-val">Rp 197.962.000</div></div></div>
+      </div>
+      <div class="porto-card reveal rd3" data-cat="jalan">
+        <div class="porto-vis"><div class="porto-vis-bg" style="background-image:url('porto3.jpg');background-size:cover;background-position:center;"></div><div class="porto-vis-overlay"></div><span class="porto-year-badge">2017</span><div class="porto-vis-text"><div class="porto-type">Jalan & Infrastruktur</div><div class="porto-name">Pemel. Berkala Jl. Pateguhan Tawangrejo</div></div></div>
+        <div class="porto-body"><div class="porto-org">Dinas Bina Marga Kab. Pasuruan</div><div class="porto-foot"><div class="porto-val">Rp 366.861.000</div></div></div>
+      </div>
+      <div class="porto-card reveal rd1" data-cat="gedung">
+        <div class="porto-vis"><div class="porto-vis-bg" style="background-image:url('porto4.jpg');background-size:cover;background-position:center;"></div><div class="porto-vis-overlay"></div><span class="porto-year-badge">2017</span><div class="porto-vis-text"><div class="porto-type">Renovasi Gedung</div><div class="porto-name">Renovasi Masjid Sekretariat DPRD</div></div></div>
+        <div class="porto-body"><div class="porto-org">Sekretariat DPRD Kabupaten Pasuruan</div><div class="porto-foot"><div class="porto-val">Rp 708.990.000</div></div></div>
+      </div>
+      <div class="porto-card reveal rd2" data-cat="jalan">
+        <div class="porto-vis"><div class="porto-vis-bg" style="background-image:url('porto5.jpg');background-size:cover;background-position:center;"></div><div class="porto-vis-overlay"></div><span class="porto-year-badge">2019</span><div class="porto-vis-text"><div class="porto-type">Jalan Paving</div><div class="porto-name">Paving Dawuhan Sengon Kec. Tutur</div></div></div>
+        <div class="porto-body"><div class="porto-org">Dinas Bina Marga Kabupaten Pasuruan</div><div class="porto-foot"><div class="porto-val">Rp 729.145.000</div></div></div>
+        
+      </div>
+      <div class="porto-card reveal rd3" data-cat="gedung">
+        <div class="porto-vis"><div class="porto-vis-bg" style="background-image:url('porto6.jpg');background-size:cover;background-position:center;"></div><span class="porto-year-badge">2021</span><div class="porto-vis-text"><div class="porto-type">Pemeliharaan Gedung</div><div class="porto-name">Puskesmas Pembantu Banjarkeyen Sebani</div></div></div>
+        <div class="porto-body"><div class="porto-org">Dinas Bina Marga Kabupaten Pasuruan</div><div class="porto-foot"><div class="porto-val">Rp 147.869.000</div></div></div>
+      </div>
+      <div class="porto-card reveal rd1" data-cat="jalan">
+        <div class="porto-vis"><div class="porto-vis-bg" style="background-image:url('porto7.jpg');background-size:cover;background-position:center;"></div><div class="porto-vis-overlay"></div><span class="porto-year-badge">2022</span><div class="porto-vis-text"><div class="porto-type">Jalan & Drainase</div><div class="porto-name">Paving & Drainase Mandaranrejo & Bugul Lor</div></div></div>
+        <div class="porto-body"><div class="porto-org">Dinas Perumahan Rakyat & KP Kota Pasuruan</div><div class="porto-foot"><div class="porto-val">Rp 407.053.140</div></div></div>
+      </div>
+      <div class="porto-card reveal rd2" data-cat="gedung">
+        <div class="porto-vis"><div class="porto-vis-bg" style="background-image:url('porto8.jpg');background-size:cover;background-position:center;"></div><div class="porto-vis-overlay"></div><span class="porto-year-badge">2023</span><div class="porto-vis-text"><div class="porto-type">Gedung Pendidikan</div><div class="porto-name">Belanja Modal Gedung Pendidikan</div></div></div>
+        <div class="porto-body"><div class="porto-org">Dinas Pendidikan & Kebudayaan Kota Pasuruan</div><div class="porto-foot"><div class="porto-val">Rp 334.006.400</div></div></div>
+      </div>
+      <div class="porto-card reveal rd3" data-cat="jalan">
+        <div class="porto-vis"><div class="porto-vis-bg" style="background-image:url('porto9.jpg');background-size:cover;background-position:center;"></div><div class="porto-vis-overlay"></div><span class="porto-year-badge">2023</span><div class="porto-vis-text"><div class="porto-type">Jalan Paving & Drainase</div><div class="porto-name">Paving & Drainase RW 4,9,12 Kebonsari</div></div></div>
+        <div class="porto-body"><div class="porto-org">Dinas PKP Kota Pasuruan</div><div class="porto-foot"><div class="porto-val">Rp 577.855.606</div></div></div>
+      </div>
+      <div class="porto-card reveal rd1" data-cat="gedung">
+        <div class="porto-vis"><div class="porto-vis-bg" style="background-image:url('porto10.jpg');background-size:cover;background-position:center;"></div><div class="porto-vis-overlay"></div><span class="porto-year-badge">2024</span><div class="porto-vis-text"><div class="porto-type">Gedung Pendidikan · DAK</div><div class="porto-name">Lab, Perpustakaan & Rehab SDN Sibon II</div></div></div>
+        <div class="porto-body"><div class="porto-org">Dinas Pendidikan & Kebudayaan Kab. Pasuruan</div><div class="porto-foot"><div class="porto-val">Rp 653.053.257</div></div></div>
+      </div>
+      <div class="porto-card reveal rd2" data-cat="jalan">
+        <div class="porto-vis"><div class="porto-vis-bg" style="background-image:url('porto11.jpg');background-size:cover;background-position:center;"></div><div class="porto-vis-overlay"></div><span class="porto-year-badge">2024</span><div class="porto-vis-text"><div class="porto-type">Jalan Paving</div><div class="porto-name">Paving Perumahan Sekar Asri Sekargadung</div></div></div>
+        <div class="porto-body"><div class="porto-org">Dinas Perumahan Rakyat & KP Kota Pasuruan</div><div class="porto-foot"><div class="porto-val">Rp 695.884.000</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Bina Marga Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas PU SDA & Tata Ruang</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Sekretariat DPRD Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Pendidikan & Kebudayaan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Perumahan Rakyat & KP</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Sumber Daya Air, Cipta Karya</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Bina Marga Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas PU SDA & Tata Ruang</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Sekretariat DPRD Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Pendidikan & Kebudayaan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Perumahan Rakyat & KP</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Sumber Daya Air, Cipta Karya</div>
+  </div>
+</div>
+<!-- LEGALITAS -->
+<section class="section legalitas" id="legalitas">
+  <div class="sec-inner">
+    <div class="sec-eyebrow reveal"><div class="sec-eyebrow-line"></div><div class="sec-eyebrow-text">Kepercayaan & Legalitas</div></div>
+    <h2 class="sec-title reveal">Dokumen Legal <em>Resmi</em></h2>
+    <div class="legal-grid">
+      <div class="legal-items reveal">
+        <div class="legal-item"><div class="legal-item-icon">📋</div><div class="legal-item-body"><div class="legal-item-name">Akta Pendirian Perusahaan</div><div class="legal-item-num">No. 115 · 23 September 2015</div></div></div>
+        <div class="legal-item"><div class="legal-item-icon">📝</div><div class="legal-item-body"><div class="legal-item-name">Akta Perubahan Perusahaan</div><div class="legal-item-num">No. 17 · 02 Maret 2022</div></div></div>
+        <div class="legal-item"><div class="legal-item-icon">🏛️</div><div class="legal-item-body"><div class="legal-item-name">SK Kemenkumham</div><div class="legal-item-num">AHU-0021156-AH.01.16 Tahun 2022</div></div></div>
+        <div class="legal-item"><div class="legal-item-icon">🧾</div><div class="legal-item-body"><div class="legal-item-name">NPWP Perusahaan</div><div class="legal-item-num">74.093.259.5-624.000</div></div></div>
+        <div class="legal-item"><div class="legal-item-icon">🏢</div><div class="legal-item-body"><div class="legal-item-name">Nomor Induk Berusaha (NIB)</div><div class="legal-item-num">9120106692401</div></div></div>
+      </div>
+      <div class="legal-right-panel reveal rd2">
+        <div class="lrp-since">Beroperasi Sejak</div>
+        <div class="lrp-year">2016</div>
+        <div class="lrp-sub">Melayani wilayah Pasuruan & sekitarnya</div>
+        <div class="lrp-list">
+          <div class="lrp-item"><div class="lrp-dash"></div><div class="lrp-text">Perusahaan terdaftar & berbadan hukum resmi</div></div>
+          <div class="lrp-item"><div class="lrp-dash"></div><div class="lrp-text">K3 Konstruksi bersertifikat</div></div>
+          <div class="lrp-item"><div class="lrp-dash"></div><div class="lrp-text">Pengalaman proyek pemerintah & swasta</div></div>
+          <div class="lrp-item"><div class="lrp-dash"></div><div class="lrp-text">Direktur: Abdullah Ahmad</div></div>
+          <div class="lrp-item"><div class="lrp-dash"></div><div class="lrp-text">PJ Teknis: Fahmi B R, S.T</div></div>
+        </div>
+        <div class="sbu-box">
+          <div class="sbu-l">Sertifikat Badan Usaha (SBU)</div>
+          <div class="sbu-v">F.1.01.BG.K.10.2022.0003924</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Bina Marga Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas PU SDA & Tata Ruang</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Sekretariat DPRD Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Pendidikan & Kebudayaan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Perumahan Rakyat & KP</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Sumber Daya Air, Cipta Karya</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Bina Marga Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas PU SDA & Tata Ruang</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Sekretariat DPRD Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Pendidikan & Kebudayaan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Perumahan Rakyat & KP</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Sumber Daya Air, Cipta Karya</div>
+  </div>
+</div>
+<!-- KEUNGGULAN -->
+<section class="section keunggulan" id="tentang">
+  <div class="sec-inner">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;">
+      <div>
+        <div class="sec-eyebrow reveal"><div class="sec-eyebrow-line"></div><div class="sec-eyebrow-text">Visi & Keunggulan</div></div>
+        <h2 class="sec-title reveal">Mengapa Memilih<br><em>Kontraktor Jowo?</em></h2>
+        <p class="sec-desc reveal">Kami bukan sekadar kontraktor — kami adalah mitra terpercaya yang mengutamakan kualitas, ketepatan waktu, dan kepuasan klien di setiap proyek.</p>
+        <div class="ku-numbers reveal">
+          <div class="ku-num-card"><div class="ku-n">8+</div><div class="ku-l">Tahun Pengalaman Konstruksi</div></div>
+          <div class="ku-num-card"><div class="ku-n">11+</div><div class="ku-l">Proyek Berhasil Diselesaikan</div></div>
+          <div class="ku-num-card"><div class="ku-n">5+</div><div class="ku-l">Klien Instansi Pemerintah</div></div>
+          <div class="ku-num-card"><div class="ku-n">100%</div><div class="ku-l">Dokumen Legalitas Lengkap</div></div>
+        </div>
+      </div>
+      <div class="fitur-list reveal rd2">
+        <div class="fitur-item"><div class="fi-icon">🏆</div><div><div class="fi-name">Kredibilitas Terbukti</div><div class="fi-desc">Rekam jejak proyek pemerintah sejak 2016. Semua proyek diselesaikan tepat waktu sesuai kontrak.</div></div></div>
+        <div class="fitur-item"><div class="fi-icon">⚙️</div><div><div class="fi-name">Tim Profesional Bersertifikat</div><div class="fi-desc">Dipimpin tenaga teknis berpengalaman dengan sertifikasi K3 Konstruksi dan PJ spesialis tiap bidang.</div></div></div>
+        <div class="fitur-item"><div class="fi-icon">📐</div><div><div class="fi-name">Standar Kualitas Prima</div><div class="fi-desc">Material terbaik dengan standar SNI. Setiap proyek diawasi langsung oleh penanggung jawab teknis.</div></div></div>
+        <div class="fitur-item"><div class="fi-icon">🤝</div><div><div class="fi-name">Harga Transparan & Bersaing</div><div class="fi-desc">Penawaran jujur dan transparan. Nilai terbaik untuk setiap investasi konstruksi Anda.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Bina Marga Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas PU SDA & Tata Ruang</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Sekretariat DPRD Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Pendidikan & Kebudayaan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Perumahan Rakyat & KP</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Sumber Daya Air, Cipta Karya</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Bina Marga Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas PU SDA & Tata Ruang</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Sekretariat DPRD Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Pendidikan & Kebudayaan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Perumahan Rakyat & KP</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Sumber Daya Air, Cipta Karya</div>
+  </div>
+</div>
+<!-- STRUKTUR -->
+<section class="section struktur">
+  <div class="sec-inner">
+    <div class="sec-eyebrow reveal"><div class="sec-eyebrow-line"></div><div class="sec-eyebrow-text">Tim Kami</div></div>
+    <h2 class="sec-title reveal">Struktur <em>Organisasi</em></h2>
+  <div class="org-chart">
+  <div class="org-level">
+    <div class="org-node org-top">
+      <div class="org-pill top-pill">
+        <div class="org-avatar">AA</div>
+        <div class="org-info">
+          <div class="org-name">Abdullah Ahmad</div>
+          <div class="org-role">Direktur Utama</div>
+        </div>
+      </div>
+    </div>
+  </div>
+ <svg width="400" height="60" viewBox="0 0 400 60" style="display:block;margin:0 auto;">
+  <line x1="200" y1="0" x2="200" y2="30" stroke="#8A6E2F" stroke-width="1" stroke-dasharray="6 4"/>
+  <line x1="100" y1="30" x2="300" y2="30" stroke="#8A6E2F" stroke-width="1" stroke-dasharray="6 4"/>
+  <line x1="100" y1="30" x2="100" y2="60" stroke="#8A6E2F" stroke-width="1" stroke-dasharray="6 4"/>
+  <line x1="300" y1="30" x2="300" y2="60" stroke="#8A6E2F" stroke-width="1" stroke-dasharray="6 4"/>
+</svg>
+
+  <div class="org-level">
+    <div class="org-node">
+      <div class="org-pill">
+        <div class="org-avatar">FB</div>
+        <div class="org-info">
+          <div class="org-name">Fahmi B R, S.T</div>
+          <div class="org-role">PJ Teknis</div>
+        </div>
+      </div>
+    </div>
+    <div class="org-node">
+      <div class="org-pill">
+        <div class="org-avatar">DS</div>
+        <div class="org-info">
+          <div class="org-name">Dhuhurus Saadah</div>
+          <div class="org-role">Komanditer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ <svg width="560" height="60" viewBox="0 0 560 60" style="display:block;margin:0 auto;">
+  <line x1="280" y1="0" x2="280" y2="30" stroke="#8A6E2F" stroke-width="1" stroke-dasharray="6 4"/>
+  <line x1="80" y1="30" x2="480" y2="30" stroke="#8A6E2F" stroke-width="1" stroke-dasharray="6 4"/>
+  <line x1="80" y1="30" x2="80" y2="60" stroke="#8A6E2F" stroke-width="1" stroke-dasharray="6 4"/>
+  <line x1="280" y1="30" x2="280" y2="60" stroke="#8A6E2F" stroke-width="1" stroke-dasharray="6 4"/>
+  <line x1="480" y1="30" x2="480" y2="60" stroke="#8A6E2F" stroke-width="1" stroke-dasharray="6 4"/>
+</svg>
+
+  <div class="org-level">
+    <div class="org-node">
+      <div class="org-pill">
+        <div class="org-avatar">AS</div>
+        <div class="org-info">
+          <div class="org-name">Agus Susanto</div>
+          <div class="org-role">PJ Klasifikasi Gedung</div>
+        </div>
+      </div>
+    </div>
+    <div class="org-node">
+      <div class="org-pill">
+        <div class="org-avatar">AW</div>
+        <div class="org-info">
+          <div class="org-name">Arif Wibowo</div>
+          <div class="org-role">PJ Irigasi & Drainase</div>
+        </div>
+      </div>
+    </div>
+    <div class="org-node">
+      <div class="org-pill">
+        <div class="org-avatar">MS</div>
+        <div class="org-info">
+          <div class="org-name">Moh. Syaroni</div>
+          <div class="org-role">PJ Klasifikasi Sipil</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Bina Marga Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas PU SDA & Tata Ruang</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Sekretariat DPRD Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Pendidikan & Kebudayaan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Perumahan Rakyat & KP</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Sumber Daya Air, Cipta Karya</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Bina Marga Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas PU SDA & Tata Ruang</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Sekretariat DPRD Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Pendidikan & Kebudayaan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Perumahan Rakyat & KP</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Sumber Daya Air, Cipta Karya</div>
+  </div>
+</div>
+<!-- KONTAK -->
+<section class="section kontak" id="kontak">
+  <div class="sec-inner">
+    <div class="sec-eyebrow reveal"><div class="sec-eyebrow-line"></div><div class="sec-eyebrow-text">Siap Memulai Proyek?</div></div>
+    <h2 class="sec-title reveal">Hubungi Kami <em>Sekarang</em></h2>
+    <p class="sec-desc reveal">Konsultasi gratis untuk estimasi biaya dan waktu pengerjaan. Tim kami siap membantu mewujudkan proyek konstruksi Anda.</p>
+    <div class="kontak-grid">
+      <div>
+        <div class="kontak-info reveal">
+          <div class="k-item"><div class="k-icon">📍</div><div><div class="k-label">Alamat Kantor</div><div class="k-val">Wilayah Pasuruan, Jawa Timur</div></div></div>
+          <div class="k-item"><div class="k-icon">💬</div><div><div class="k-label">WhatsApp</div><div class="k-val"><a href="https://wa.me/6281234567890">+62 812-3456-7890</a></div><a href="https://wa.me/6281234567890?text=Halo%20Kontraktor%20Jowo%2C%20saya%20ingin%20konsultasi%20proyek" class="wa-btn" target="_blank"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Chat WhatsApp</a></div></div>
+          <div class="k-item"><div class="k-icon">✉️</div><div><div class="k-label">Email</div><div class="k-val"><a href="mailto:info@kontraktorjowo.com">info@kontraktorjowo.com</a></div></div></div>
+        </div>
+        <div class="map-box reveal" style="margin-top:1px;border:1px solid var(--divider);">
+          <div style="font-size:2rem;">🗺️</div>
+          <p>Pasuruan, Jawa Timur</p>
+          <a href="https://maps.google.com/?q=Pasuruan,Jawa+Timur" class="map-link" target="_blank">Buka di Google Maps →</a>
+        </div>
+      </div>
+      <div class="kontak-form reveal rd2">
+        <div class="form-title">Kirim Pesan & <em style="font-style:italic;">Minta Penawaran</em></div>
+        <div class="form-row">
+          <div class="form-group"><label>Nama Lengkap</label><input type="text" placeholder="Nama Anda"></div>
+          <div class="form-group"><label>Nomor HP / WA</label><input type="tel" placeholder="+62..."></div>
+        </div>
+        <div class="form-group"><label>Jenis Layanan</label>
+          <select><option value="">— Pilih Layanan —</option><option>Konstruksi Gedung Hunian</option><option>Konstruksi Gedung Perkantoran</option><option>Konstruksi Gedung Pendidikan</option><option>Konstruksi Jalan Sipil</option><option>Irigasi & Drainase</option><option>Renovasi & Pemeliharaan</option><option>Lainnya</option></select>
+        </div>
+        <div class="form-group"><label>Lokasi Proyek</label><input type="text" placeholder="Kota / Kabupaten"></div>
+        <div class="form-group"><label>Deskripsi Proyek</label><textarea placeholder="Ceritakan kebutuhan konstruksi Anda..."></textarea></div>
+        <button class="btn-gold-fill" style="width:100%;justify-content:center;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;" onclick="submitForm()">Kirim Pesan</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Bina Marga Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas PU SDA & Tata Ruang</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Sekretariat DPRD Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Pendidikan & Kebudayaan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Perumahan Rakyat & KP</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Sumber Daya Air, Cipta Karya</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Bina Marga Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas PU SDA & Tata Ruang</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Sekretariat DPRD Kab. Pasuruan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Pendidikan & Kebudayaan</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Perumahan Rakyat & KP</div>
+    <div class="ticker-item"><span class="tsep">◆</span> Dinas Sumber Daya Air, Cipta Karya</div>
+  </div>
+</div>
+<!-- CTA -->
+<div class="cta-sect">
+  <div class="cta-inner">
+    <h2 class="cta-title reveal">Wujudkan Proyek Konstruksi Anda <em>Bersama Kami</em></h2>
+    <p class="cta-desc reveal">Konsultasikan kebutuhan konstruksi Anda dengan tim profesional kami. Estimasi gratis, tanpa biaya tersembunyi.</p>
+    <div class="cta-btns reveal">
+      <a href="https://wa.me/6281234567890?text=Halo%20Kontraktor%20Jowo" class="btn-gold-fill" target="_blank">💬 WhatsApp Sekarang</a>
+      <a href="#portofolio" class="btn-ghost">Lihat Portofolio</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div>
+      <div class="foot-brand">Kontraktor <span>Jowo</span></div>
+      <div class="foot-nib">CV. Berkah Mandiri · NIB: 9120106692401</div>
+    </div>
+    <div class="foot-links">
+      <a href="#layanan">Layanan</a>
+      <a href="#portofolio">Portofolio</a>
+      <a href="#legalitas">Legalitas</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+    <div class="foot-copy">© 2024 Kontraktor Jowo. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+});
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.08,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+function filterPorto(cat,btn){
+  document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.porto-card').forEach(c=>{
+    c.style.display=(cat==='semua'||c.dataset.cat===cat)?'block':'none';
+  });
+}
+function submitForm(){
+  alert('Terima kasih! Pesan Anda telah diterima. Tim kami akan menghubungi Anda segera.');
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',()=>document.getElementById('mobileMenu').classList.remove('open'));
+});
+// Slideshow
+const slides=document.querySelectorAll('.hero-slide');
+let cur=0;
+setInterval(()=>{
+  slides[cur].classList.remove('active');
+  cur=(cur+1)%slides.length;
+  slides[cur].classList.add('active');
+},5000);
+const cursorMain=document.getElementById('cursorMain');
+const trails=[];
+const TRAIL_COUNT=12;
+document.body.style.cursor='none';
+for(let i=0;i<TRAIL_COUNT;i++){
+  const dot=document.createElement('div');
+  dot.className='cursor-trail';
+  dot.style.opacity=(1-i/TRAIL_COUNT)*0.7;
+  dot.style.width=(12-i*0.7)+'px';
+  dot.style.height=(12-i*0.7)+'px';
+  document.body.appendChild(dot);
+  trails.push({el:dot,x:0,y:0});
+}
+let mouseX=-200,mouseY=-200;
+const trailPos=Array(TRAIL_COUNT).fill(0).map(()=>({x:-200,y:-200}));
+document.addEventListener('mousemove',e=>{
+  mouseX=e.clientX;mouseY=e.clientY;
+  cursorMain.style.left=mouseX+'px';
+  cursorMain.style.top=mouseY+'px';
+});
+function animateTrail(){
+  let px=mouseX,py=mouseY;
+  trailPos.forEach((pos,i)=>{
+    const speed=Math.max(0.05,0.25-i*0.015);
+    pos.x+=(px-pos.x)*speed;
+    pos.y+=(py-pos.y)*speed;
+    trails[i].el.style.left=pos.x+'px';
+    trails[i].el.style.top=pos.y+'px';
+    trails[i].el.style.background=`radial-gradient(circle,rgba(201,168,76,${0.7-i*0.05}),transparent)`;
+    px=pos.x;py=pos.y;
+  });
+  requestAnimationFrame(animateTrail);
+}
+animateTrail();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.style.cursor='none';
+  el.addEventListener('mouseenter',()=>cursorMain.style.transform='translate(-50%,-50%) scale(1.3)');
+  el.addEventListener('mouseleave',()=>cursorMain.style.transform='translate(-50%,-50%) scale(1)');
+});
+const cycleWords = ['Karya','Rumah','Kantor','Apartemen','Toko','Dapur'];
+let cycleIdx = 0;
+const cycleEl = document.getElementById('heroCycle');
+setInterval(()=>{
+  cycleEl.classList.add('fade-out');
+  setTimeout(()=>{
+    cycleIdx = (cycleIdx+1) % cycleWords.length;
+    cycleEl.textContent = cycleWords[cycleIdx];
+    cycleEl.classList.remove('fade-out');
+  }, 400);
+}, 2500);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://kjckfzlwntyjqlqpccau.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_PT01X6p8ZMZzUXT1jq4D1w_1CzQWh5N';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+async function loadPortofolio(){
+  const { data, error } = await supabaseClient
+    .from('portofolio')
+    .select('*')
+    .order('tahun', { ascending: false });
+
+  if(error){ console.error('Error:', error); return; }
+
+  const grid = document.getElementById('portoGrid');
+  grid.innerHTML = '';
+
+  data.forEach(item => {
+    const cat = item.kategori || 'semua';
+    const card = `
+      <div class="porto-card" data-cat="${cat}">
+        <div class="porto-vis">
+          <div class="porto-vis-bg" style="background-image:url('${item.foto_url || ''}');background-size:cover;background-position:center;"></div>
+          <div class="porto-vis-overlay"></div>
+          <span class="porto-year-badge">${item.tahun}</span>
+        </div>
+        <div class="porto-body">
+          <div class="porto-type">${cat}</div>
+          <div class="porto-name">${item.nama_proyek}</div>
+          <div class="porto-org">${item.instansi}</div>
+          <d
